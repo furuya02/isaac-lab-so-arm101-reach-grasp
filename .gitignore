@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Isaac Lab / 学習成果物
+logs/
+outputs/
+*.pt
+*.onnx
+*.mp4
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
