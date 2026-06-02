@@ -17,7 +17,8 @@ SO-ARM101 の Reach タスクを改造し、**グリッパーの指先（TCP = `
 isaac-lab-so-arm101-reach-grasp/
 ├── src/isaac_so_arm101/tasks/reach/
 │   ├── joint_pos_env_cfg.py   # SoArm101ReachGraspEnvCfg / _PLAY + position_success_bonus を追記
-│   └── __init__.py            # Grasp タスク2件を登録
+│   ├── __init__.py            # Grasp タスク2件を登録
+│   └── reach_env_cfg.py       # 録画カメラ（viewer.eye / lookat）位置のみ変更（映像用）
 ├── scripts/
 │   ├── train_grasp.sh         # PPO 学習
 │   └── play_grasp.sh          # 再生・録画
@@ -25,7 +26,7 @@ isaac-lab-so-arm101-reach-grasp/
 └── README.md / README.ja.md
 ```
 
-いずれも既存ファイルへの**追記のみ**で、従来 Reach の既存行は変更していません。元に戻す場合は従来タスク `Isaac-SO-ARM101-Reach-v0` を使うか、`[GRASP追加]` ブロックを削除します。
+`joint_pos_env_cfg.py` / `__init__.py` は既存ファイルへの**追記のみ**で、従来 Reach の既存行は変更していません（元に戻すには従来タスク `Isaac-SO-ARM101-Reach-v0` を使うか `[GRASP追加]` ブロックを削除）。`reach_env_cfg.py` は**録画カメラ（viewer）の位置のみ**を変更したもので、物理・学習・報酬には影響しません（後ろ斜め上 → 前方からの見えにするための映像用の変更）。
 
 ## 2 構築手順
 
@@ -48,7 +49,7 @@ uv sync   # Isaac Lab 2.3.0 + Isaac Sim 5.1.0 + torch を .venv に
 
 ### (2) 本リポジトリの差分を反映
 
-本リポジトリの `src/` 配下 2 ファイルを、ベースリポジトリの同じパスへ上書きコピーします。
+本リポジトリの `src/` 配下のファイルを、ベースリポジトリの同じパスへ上書きコピーします。`reach_env_cfg.py` は録画カメラを前方からの見えにしたい場合のみコピーすれば十分です（学習だけなら不要）。
 
 ```bash
 git clone https://github.com/furuya02/isaac-lab-so-arm101-reach-grasp.git ~/work/reach-grasp
@@ -56,6 +57,9 @@ cp ~/work/reach-grasp/src/isaac_so_arm101/tasks/reach/joint_pos_env_cfg.py \
    ~/work/isaac_so_arm101/src/isaac_so_arm101/tasks/reach/joint_pos_env_cfg.py
 cp ~/work/reach-grasp/src/isaac_so_arm101/tasks/reach/__init__.py \
    ~/work/isaac_so_arm101/src/isaac_so_arm101/tasks/reach/__init__.py
+# 録画カメラを前方アングルにする場合のみ（任意）
+cp ~/work/reach-grasp/src/isaac_so_arm101/tasks/reach/reach_env_cfg.py \
+   ~/work/isaac_so_arm101/src/isaac_so_arm101/tasks/reach/reach_env_cfg.py
 ```
 
 ### (3) タスク登録の確認

@@ -17,7 +17,8 @@ This repository publishes **only the two modified files** against the base repos
 isaac-lab-so-arm101-reach-grasp/
 ├── src/isaac_so_arm101/tasks/reach/
 │   ├── joint_pos_env_cfg.py   # adds SoArm101ReachGraspEnvCfg / _PLAY + position_success_bonus
-│   └── __init__.py            # registers the two Grasp tasks
+│   ├── __init__.py            # registers the two Grasp tasks
+│   └── reach_env_cfg.py       # changes only the recording camera (viewer.eye / lookat)
 ├── scripts/
 │   ├── train_grasp.sh         # PPO training
 │   └── play_grasp.sh          # playback / recording
@@ -25,7 +26,7 @@ isaac-lab-so-arm101-reach-grasp/
 └── README.md / README.ja.md
 ```
 
-Both files are **additions only**; no existing lines of the original Reach task were changed. To revert, use the original task `Isaac-SO-ARM101-Reach-v0` or remove the `[GRASP追加]` blocks.
+`joint_pos_env_cfg.py` / `__init__.py` are **additions only**; no existing lines of the original Reach task were changed (to revert, use the original task `Isaac-SO-ARM101-Reach-v0` or remove the `[GRASP追加]` blocks). `reach_env_cfg.py` only changes the **recording camera (viewer) position** and has no effect on physics, training, or rewards (it switches the view from rear-overhead to a front angle).
 
 ## 2 Setup
 
@@ -48,7 +49,7 @@ uv sync   # installs Isaac Lab 2.3.0 + Isaac Sim 5.1.0 + torch into .venv
 
 ### (2) Apply the changes from this repository
 
-Copy the two files under `src/` over the same paths in the base repository.
+Copy the files under `src/` over the same paths in the base repository. `reach_env_cfg.py` is only needed if you want the front-angle recording camera (not required for training).
 
 ```bash
 git clone https://github.com/furuya02/isaac-lab-so-arm101-reach-grasp.git ~/work/reach-grasp
@@ -56,6 +57,9 @@ cp ~/work/reach-grasp/src/isaac_so_arm101/tasks/reach/joint_pos_env_cfg.py \
    ~/work/isaac_so_arm101/src/isaac_so_arm101/tasks/reach/joint_pos_env_cfg.py
 cp ~/work/reach-grasp/src/isaac_so_arm101/tasks/reach/__init__.py \
    ~/work/isaac_so_arm101/src/isaac_so_arm101/tasks/reach/__init__.py
+# Only if you want the front-angle recording camera (optional)
+cp ~/work/reach-grasp/src/isaac_so_arm101/tasks/reach/reach_env_cfg.py \
+   ~/work/isaac_so_arm101/src/isaac_so_arm101/tasks/reach/reach_env_cfg.py
 ```
 
 ### (3) Verify task registration
